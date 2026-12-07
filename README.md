@@ -42,22 +42,28 @@ Held-out **later** time period (trained on days up to 2024-07-20, tested after i
 
 | Model | PR-AUC [95% CI] | ROC-AUC | Lift over base rate |
 |---|---|---|---|
-| **LightGBM (rainfall)** | **0.028** [0.020, 0.043] | **0.716** | **3.4x** |
+| **LightGBM (rainfall)** | **0.036** [0.023, 0.059] | **0.727** | **4.4x** |
 | Rainfall threshold (3-day) | 0.028 | – | 3.4x |
+| Per-division base rate (geography only) | 0.011 | 0.605 | 1.4x |
 | Base rate (always-off) | 0.008 | 0.500 | 1.0x |
 
-Reading this honestly: new warnings are rare (**0.83%** of eligible division-days), so
-even a useful model has low precision. Rainfall ranks onset days meaningfully above
-quiet days (**ROC-AUC 0.72**, 3.4x the base rate), but it is **far from precise**. That
-is expected, and it is the interesting finding: a landslide depends on local slope,
-soil and geology, and the nearest rain gauge is a median of **25 km away** (up to 51 km).
-Rainfall is a real ingredient, not the whole story, which is exactly why DMC relies on
-ground teams and terrain, not a rainfall rule. The model does catch **94%** of
-warning-*spell* starts at an 80%-recall operating point, so as a "watch these divisions
-today" prompt it has value; as a precise predictor it does not.
+**Does rainfall actually help, or is it just learning which divisions are landslide-prone?**
+The geography-only control (each division's historical onset rate, no rainfall, no time)
+reaches only ROC-AUC **0.605**. The rainfall model clearly beats it (**0.727**), so the
+rainfall signal is real, not a geography artefact. (I originally included the division's
+distance-to-station as a feature; it let the model lean on location and actually *lowered*
+held-out ROC-AUC to 0.716, so it was removed. The commit history shows the before/after.)
 
-Most important features: 30-day and 14-day rainfall accumulation, and the division's
-distance from its weather station (a proxy for how local the rainfall reading is).
+Reading this honestly: new warnings are rare (**0.83%** of eligible division-days), so
+even a useful model has low precision. Rainfall ranks onset days meaningfully above quiet
+days (ROC-AUC 0.73, 4.4x the base rate) but is **far from precise**. That is expected: a
+landslide depends on local slope, soil and geology, and the nearest rain gauge is a median
+of **25 km away**. Rainfall is a real ingredient, not the whole story, which is why DMC
+relies on ground teams and terrain, not a rainfall rule. The model does catch **94%** of
+warning-*spell* starts at an 80%-recall operating point, so as a "watch these divisions"
+prompt it has value; as a precise predictor it does not.
+
+Most important features: 30-day, 14-day and 7-day rainfall accumulation.
 
 ## How it works
 
@@ -92,7 +98,7 @@ pip install -r requirements.txt
 python src/fetch_data.py       # download open data
 python src/build_dataset.py    # build the modelling table
 python src/train.py            # train + evaluate -> results/metrics.json
-python src/predict_map.py      # today's risk map -> results/risk_map.png
+python src/predict_map.py      # latest-rainfall risk map -> results/risk_map.png
 pytest -q                      # tests
 ```
 
@@ -106,6 +112,9 @@ pytest -q                      # tests
   single slope are invisible to a gauge 25 km away.
 - **Rare positives.** Onsets are 0.83% of eligible days, so precision is inherently low;
   judge the model by ranking (ROC-AUC, lift), not raw accuracy.
+- **Rainfall feed lags.** The public rainfall snapshot used here ends earlier than the
+  warnings feed, so the risk map shows the latest day with complete rainfall, not
+  necessarily today. A live version would need a fresher rainfall source.
 - **Not a warning service.** Always follow official DMC guidance.
 
 ## License

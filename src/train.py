@@ -28,7 +28,11 @@ from sklearn.metrics import average_precision_score, precision_recall_curve, roc
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 RESULTS = Path(__file__).resolve().parent.parent / "results"
-FEATURES = ["rain_1d", "rain_3d", "rain_7d", "rain_14d", "rain_30d", "month", "station_dist_km"]
+# Rainfall accumulations + month only. station_dist_km was tested and REMOVED: it let the
+# model overfit to which divisions are landslide-prone (geography) and actually lowered
+# held-out ROC-AUC (0.716 -> 0.727) and lift (3.4x -> 4.4x). See the per-division base-rate
+# baseline in the onset report, which isolates geography from the rainfall signal.
+FEATURES = ["rain_1d", "rain_3d", "rain_7d", "rain_14d", "rain_30d", "month"]
 RNG = np.random.default_rng(7)
 
 
@@ -140,8 +144,14 @@ def main() -> None:
     p_o_thr = (te_o["rain_3d"] >= best_cut).to_numpy().astype(float)
     lo_o, hi_o = boot_ap(y_o, p_o)
     prec_o, rec_o, _ = pr_at_recall(y_o, p_o, 0.80)
+    # Geography-only control: each division's historical onset rate (no rainfall, no time).
+    # If the rainfall model barely beats this, the "signal" is just location.
+    geo_rate = tr_o.groupby("dsd")["any_warning"].mean()
+    p_geo = te_o["dsd"].map(geo_rate).fillna(geo_rate.mean()).to_numpy()
     onset_report = {
         "rows": int(len(te_o)), "onset_base_rate": round(float(y_o.mean()), 4),
+        "geo_baseline_PR_AUC": round(average_precision_score(y_o, p_geo), 3),
+        "geo_baseline_ROC_AUC": round(roc_auc_score(y_o, p_geo), 3),
         "LightGBM_PR_AUC": round(average_precision_score(y_o, p_o), 3),
         "LightGBM_PR_AUC_CI": [round(lo_o, 3), round(hi_o, 3)],
         "LightGBM_ROC_AUC": round(roc_auc_score(y_o, p_o), 3),

@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, RESULTS = ROOT / "data", ROOT / "results"
-FEATURES = ["rain_1d", "rain_3d", "rain_7d", "rain_14d", "rain_30d", "month", "station_dist_km"]
+FEATURES = ["rain_1d", "rain_3d", "rain_7d", "rain_14d", "rain_30d", "month"]
 ACCUM = [1, 3, 7, 14, 30]
 
 
@@ -51,7 +51,7 @@ def main() -> None:
     for _, r in latest.head(5).iterrows():
         ax.annotate(dsds[r["dsd"]]["name"], (r["lng"], r["lat"]), fontsize=7,
                     xytext=(3, 3), textcoords="offset points")
-    ax.set_title(f"Landslide-warning onset risk from rainfall\n{latest_day.date()} "
+    ax.set_title(f"Landslide onset risk from rainfall\nlatest available rainfall: {latest_day.date()} "
                  f"(early signal, not an official warning)", fontsize=10)
     ax.set_xlabel("longitude"); ax.set_ylabel("latitude")
     ax.set_aspect(1.1)

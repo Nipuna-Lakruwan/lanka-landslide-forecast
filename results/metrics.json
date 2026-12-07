@@ -4,27 +4,29 @@
   "headline_onset_task": {
     "rows": 30250,
     "onset_base_rate": 0.0083,
-    "LightGBM_PR_AUC": 0.028,
+    "geo_baseline_PR_AUC": 0.011,
+    "geo_baseline_ROC_AUC": 0.605,
+    "LightGBM_PR_AUC": 0.036,
     "LightGBM_PR_AUC_CI": [
-      0.02,
-      0.043
+      0.023,
+      0.059
     ],
-    "LightGBM_ROC_AUC": 0.716,
+    "LightGBM_ROC_AUC": 0.727,
     "LightGBM_precision_at_80pct_recall": 0.014,
     "rainfall_threshold_PR_AUC": 0.028,
-    "lift_over_base_rate": 3.4
+    "lift_over_base_rate": 4.4
   },
   "in_effect_task": {
     "base_warning_rate": 0.0586,
     "models": {
       "LightGBM (rainfall)": {
-        "PR_AUC": 0.361,
+        "PR_AUC": 0.314,
         "PR_AUC_CI": [
-          0.337,
-          0.384
+          0.289,
+          0.337
         ],
-        "ROC_AUC": 0.735,
-        "precision_at_80pct_recall": 0.077
+        "ROC_AUC": 0.712,
+        "precision_at_80pct_recall": 0.076
       },
       "Rainfall threshold": {
         "PR_AUC": 0.176,
@@ -47,14 +49,13 @@
     },
     "note": "persistence wins here because warnings are sticky; the onset task above is the useful one"
   },
-  "spell_starts_caught_at_80pct_recall": 0.936,
+  "spell_starts_caught_at_80pct_recall": 0.916,
   "feature_importance": {
-    "station_dist_km": 2238,
-    "rain_30d": 2078,
-    "rain_14d": 1970,
-    "rain_7d": 1845,
-    "rain_3d": 1587,
-    "rain_1d": 1568,
-    "month": 714
+    "rain_14d": 2408,
+    "rain_30d": 2346,
+    "rain_3d": 2229,
+    "rain_7d": 2155,
+    "rain_1d": 1947,
+    "month": 915
   }
 }
