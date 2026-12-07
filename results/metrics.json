@@ -1,0 +1,60 @@
+{
+  "test_from": "2024-07-20",
+  "test_rows": 32132,
+  "headline_onset_task": {
+    "rows": 30250,
+    "onset_base_rate": 0.0083,
+    "LightGBM_PR_AUC": 0.028,
+    "LightGBM_PR_AUC_CI": [
+      0.02,
+      0.043
+    ],
+    "LightGBM_ROC_AUC": 0.716,
+    "LightGBM_precision_at_80pct_recall": 0.014,
+    "rainfall_threshold_PR_AUC": 0.028,
+    "lift_over_base_rate": 3.4
+  },
+  "in_effect_task": {
+    "base_warning_rate": 0.0586,
+    "models": {
+      "LightGBM (rainfall)": {
+        "PR_AUC": 0.361,
+        "PR_AUC_CI": [
+          0.337,
+          0.384
+        ],
+        "ROC_AUC": 0.735,
+        "precision_at_80pct_recall": 0.077
+      },
+      "Rainfall threshold": {
+        "PR_AUC": 0.176,
+        "PR_AUC_CI": [
+          0.163,
+          0.19
+        ],
+        "ROC_AUC": 0.676,
+        "precision_at_80pct_recall": 0.059
+      },
+      "Persistence": {
+        "PR_AUC": 0.76,
+        "PR_AUC_CI": [
+          0.741,
+          0.778
+        ],
+        "ROC_AUC": 0.929,
+        "precision_at_80pct_recall": 0.867
+      }
+    },
+    "note": "persistence wins here because warnings are sticky; the onset task above is the useful one"
+  },
+  "spell_starts_caught_at_80pct_recall": 0.936,
+  "feature_importance": {
+    "station_dist_km": 2238,
+    "rain_30d": 2078,
+    "rain_14d": 1970,
+    "rain_7d": 1845,
+    "rain_3d": 1587,
+    "rain_1d": 1568,
+    "month": 714
+  }
+}

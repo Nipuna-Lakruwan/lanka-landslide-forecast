@@ -1,0 +1,94 @@
+{
+ "Puttalam": {
+  "lng": 79.84,
+  "lat": 8.04
+ },
+ "Colombo": {
+  "lng": 79.86,
+  "lat": 6.93
+ },
+ "Ratmalana": {
+  "lng": 79.88,
+  "lat": 6.82
+ },
+ "Katunayake": {
+  "lng": 79.89,
+  "lat": 7.17
+ },
+ "Mannar": {
+  "lng": 79.9,
+  "lat": 8.98
+ },
+ "Jaffna": {
+  "lng": 80.03,
+  "lat": 9.66
+ },
+ "Galle": {
+  "lng": 80.22,
+  "lat": 6.03
+ },
+ "Kurunegala": {
+  "lng": 80.36,
+  "lat": 7.48
+ },
+ "Ratnapura": {
+  "lng": 80.38,
+  "lat": 6.71
+ },
+ "Anuradhapura": {
+  "lng": 80.4,
+  "lat": 8.31
+ },
+ "Maha-Illuppallama": {
+  "lng": 80.46,
+  "lat": 8.1
+ },
+ "Vavuniya": {
+  "lng": 80.5,
+  "lat": 8.75
+ },
+ "Katugastota": {
+  "lng": 80.62,
+  "lat": 7.34
+ },
+ "Nuwara-Eliya": {
+  "lng": 80.79,
+  "lat": 6.95
+ },
+ "Mullaitivu": {
+  "lng": 80.81,
+  "lat": 9.27
+ },
+ "Bandarawela": {
+  "lng": 81.0,
+  "lat": 6.83
+ },
+ "Polonnaruwa": {
+  "lng": 81.02,
+  "lat": 7.94
+ },
+ "Badulla": {
+  "lng": 81.05,
+  "lat": 6.99
+ },
+ "Hambantota": {
+  "lng": 81.12,
+  "lat": 6.14
+ },
+ "Trincomalee": {
+  "lng": 81.22,
+  "lat": 8.59
+ },
+ "Moneragala": {
+  "lng": 81.35,
+  "lat": 6.89
+ },
+ "Batticaloa": {
+  "lng": 81.7,
+  "lat": 7.72
+ },
+ "Pottuvil": {
+  "lng": 81.83,
+  "lat": 6.88
+ }
+}
